@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0d12;
+  --card: #151922;
+  --card2: #1e2330;
+  --ink: #f2f4f8;
+  --mute: #8a93a6;
+  --acc: #c8f560;
+  --on: #121806;
+  --error: #ff8a80;
+
+  --radius-button: 14px;
+  --radius-day: 16px;
+  --radius-summary: 26px;
+  --radius-sheet: 28px;
+}

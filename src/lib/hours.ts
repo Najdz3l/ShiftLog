@@ -35,3 +35,12 @@ export const stepHours = (input: string, direction: 1 | -1): number => {
   const hours = toNumber(input) || 0;
   return Math.min(MAX_HOURS, Math.max(0, hours + direction * STEP_HOURS));
 };
+
+export type HoursSummary = { total: number; days: number; average: number };
+
+export const summarizeMinutes = (minutesPerDay: number[]): HoursSummary => {
+  const total = minutesPerDay.reduce((sum, minutes) => sum + minutes, 0);
+  const days = minutesPerDay.filter((minutes) => minutes > 0).length;
+
+  return { total, days, average: days === 0 ? 0 : total / days };
+};

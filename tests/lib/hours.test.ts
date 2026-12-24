@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { isValidMinutes, parseHours, stepHours } from "@/lib/hours";
+import { isValidMinutes, parseHours, stepHours, summarizeMinutes } from "@/lib/hours";
 
 describe("parseHours", () => {
   test.each([
@@ -74,5 +74,15 @@ describe("isValidMinutes", () => {
 
   test.each([0, -30, 45, 1470, 30.5, NaN, Infinity, "480", null, undefined])("rejects %j", (value) => {
     expect(isValidMinutes(value)).toBe(false);
+  });
+});
+
+describe("summarizeMinutes", () => {
+  test("averages only the days with an entry", () => {
+    expect(summarizeMinutes([480, 0, 450, 0])).toEqual({ total: 930, days: 2, average: 465 });
+  });
+
+  test("returns zeros when there are no entries", () => {
+    expect(summarizeMinutes([0, 0])).toEqual({ total: 0, days: 0, average: 0 });
   });
 });
