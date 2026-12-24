@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { getPeriod, getPeriodDays, toDayKey } from "@/lib/period";
+import { getPeriod, getPeriodDays, isDayKey, isStartDay, toDayKey } from "@/lib/period";
 
 const date = (key: string) => new Date(`${key}T00:00:00`);
 
@@ -90,5 +90,25 @@ describe("toDayKey", () => {
 
     expect(midnight.toISOString().slice(0, 10)).toBe("2026-12-23");
     expect(toDayKey(midnight)).toBe("2026-12-24");
+  });
+});
+
+describe("isDayKey", () => {
+  test.each(["2026-12-24", "2028-02-29"])("accepts %s", (value) => {
+    expect(isDayKey(value)).toBe(true);
+  });
+
+  test.each(["", "abc", "2026-2-3", "2026-13-01", "2026-02-29", "2026-12-24T10:00:00"])("rejects %j", (value) => {
+    expect(isDayKey(value)).toBe(false);
+  });
+});
+
+describe("isStartDay", () => {
+  test.each([1, 10, 28])("accepts %i", (value) => {
+    expect(isStartDay(value)).toBe(true);
+  });
+
+  test.each([0, 29, 1.5, NaN, "10", null, undefined])("rejects %j", (value) => {
+    expect(isStartDay(value)).toBe(false);
   });
 });

@@ -6,6 +6,12 @@ export type HoursError = "eEmpty" | "eNaN" | "eLow" | "eHigh" | "eStep";
 
 export type HoursResult = { ok: true; minutes: number } | { ok: false; error: HoursError };
 
+export const isValidMinutes = (value: unknown): value is number =>
+  typeof value === "number" &&
+  value > 0 &&
+  value <= MAX_HOURS * MINUTES_IN_HOUR &&
+  value % (STEP_HOURS * MINUTES_IN_HOUR) === 0;
+
 const DECIMAL_NUMBER = /^-?(\d+([.,]\d*)?|[.,]\d+)$/;
 
 const toNumber = (input: string): number => {

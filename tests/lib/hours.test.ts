@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parseHours, stepHours } from "@/lib/hours";
+import { isValidMinutes, parseHours, stepHours } from "@/lib/hours";
 
 describe("parseHours", () => {
   test.each([
@@ -64,5 +64,15 @@ describe("stepHours", () => {
     ["100", -1, 24],
   ] as const)("keeps %j between 0 and 24 (direction %i)", (input, direction, expected) => {
     expect(stepHours(input, direction)).toBe(expected);
+  });
+});
+
+describe("isValidMinutes", () => {
+  test.each([30, 450, 1440])("accepts %j", (value) => {
+    expect(isValidMinutes(value)).toBe(true);
+  });
+
+  test.each([0, -30, 45, 1470, 30.5, NaN, Infinity, "480", null, undefined])("rejects %j", (value) => {
+    expect(isValidMinutes(value)).toBe(false);
   });
 });
