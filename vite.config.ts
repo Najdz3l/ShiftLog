@@ -1,9 +1,11 @@
 import react from "@vitejs/plugin-react";
+import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vitest/config";
+import { pwaOptions } from "./pwa.config.ts";
 
 export default defineConfig({
   base: "/ShiftLog/",
-  plugins: [react()],
+  plugins: [react(), VitePWA(pwaOptions)],
   resolve: {
     tsconfigPaths: true,
   },

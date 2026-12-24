@@ -2,7 +2,13 @@
 
 Aplikacja do zliczania godzin pracy w okresie rozliczeniowym, robiona głównie pod telefon. Działa w całości w przeglądarce, bez backendu i kont, a hostowana jest na GitHub Pages.
 
-> Projekt w budowie. Na razie gotowy jest szkielet: build, testy i workflow deployu.
+## Instalacja na telefonie
+
+Otwórz stronę i dodaj ją do ekranu głównego: w Chrome na Androidzie przez menu **Zainstaluj aplikację**, w Safari na iPhonie przez **Udostępnij → Do ekranu początkowego**. Po pierwszym otwarciu apka działa offline, a nowe wersje pobiera sama.
+
+Zainstaluj apkę przed wpisaniem godzin. Na iPhonie apka z ekranu głównego ma osobne dane niż Safari.
+
+**Dane są tylko na Twoim telefonie.** Czyszczenie danych przeglądarki albo nowy telefon oznacza utratę godzin, bo nie ma jeszcze eksportu.
 
 ## Uruchomienie
 
@@ -15,6 +21,16 @@ docker compose up --build
 Aplikacja działa pod http://localhost:8080/ShiftLog/ i odświeża się po zmianie kodu. Na telefonie w tej samej sieci otwórz `http://<IP komputera>:8080/ShiftLog/`.
 
 Po dodaniu nowej paczki uruchom kontener ponownie, a sam ją doinstaluje.
+
+## Tryb offline lokalnie
+
+Serwer deweloperski nie włącza trybu offline. Żeby go sprawdzić, uruchom build produkcyjny i otwórz http://localhost:4173/ShiftLog/:
+
+```sh
+docker compose run --rm -p 4173:4173 app sh -c "bun run build && bun run preview --host"
+```
+
+Na telefonie instalacja i tryb offline wymagają HTTPS, więc sprawdzisz je dopiero na GitHub Pages.
 
 ## Skrypty
 
