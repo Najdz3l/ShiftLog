@@ -7,6 +7,8 @@ export type TranslationKey = keyof typeof en;
 
 export type TranslationParams = Record<string, string | number>;
 
+export const LANGUAGE_NAMES: Record<Lang, string> = { en: "English", pl: "Polski" };
+
 const LOCALES: Record<Lang, Record<TranslationKey, string>> = { en, pl };
 
 export const translate = (lang: Lang, key: TranslationKey, params: TranslationParams = {}): string =>

@@ -7,7 +7,7 @@ import { useStore } from "@/store/store";
 const today = new Date(2026, 11, 24, 12);
 
 const renderCalendar = (startDay = 10) =>
-  render(<Calendar days={getPeriodDays(getPeriod(today, startDay))} today={today} />);
+  render(<Calendar days={getPeriodDays(getPeriod(today, startDay))} today={today} onSelectDay={() => {}} />);
 
 const fill = (name: string) => screen.getByRole("button", { name }).style.getPropertyValue("--fill");
 

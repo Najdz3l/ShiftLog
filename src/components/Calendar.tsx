@@ -1,4 +1,5 @@
-import { addDays, getISODay } from "date-fns";
+import { addDays } from "date-fns/addDays";
+import { getISODay } from "date-fns/getISODay";
 import DayCell from "@/components/DayCell";
 import { useTranslation } from "@/i18n";
 import { formatWeekday } from "@/lib/format";
@@ -11,9 +12,10 @@ const WEEKDAYS = Array.from({ length: 7 }, (_, index) => addDays(MONDAY, index))
 type Props = {
   days: Date[];
   today: Date;
+  onSelectDay: (day: Date) => void;
 };
 
-const Calendar = ({ days, today }: Props) => {
+const Calendar = ({ days, today, onSelectDay }: Props) => {
   const { lang } = useTranslation();
   const entries = useStore((state) => state.entries);
   const todayKey = toDayKey(today);
@@ -37,6 +39,7 @@ const Calendar = ({ days, today }: Props) => {
             isToday={dayKey === todayKey}
             isFirst={isFirst}
             column={isFirst ? getISODay(day) : undefined}
+            onSelect={() => onSelectDay(day)}
           />
         );
       })}

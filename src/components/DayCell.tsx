@@ -10,9 +10,10 @@ type Props = {
   isToday: boolean;
   isFirst: boolean;
   column?: number;
+  onSelect: () => void;
 };
 
-const DayCell = ({ day, minutes, isToday, isFirst, column }: Props) => {
+const DayCell = ({ day, minutes, isToday, isFirst, column, onSelect }: Props) => {
   const { t, lang } = useTranslation();
   const shortDate = formatShortDate(day, lang);
   const showMonth = isFirst || day.getDate() === 1;
@@ -26,6 +27,7 @@ const DayCell = ({ day, minutes, isToday, isFirst, column }: Props) => {
       style={style}
       aria-label={`${shortDate}, ${minutes ? formatHours(minutes, lang) : t("noEntry")}`}
       aria-current={isToday ? "date" : undefined}
+      onClick={onSelect}
     >
       <span className="day__date">{showMonth ? shortDate : day.getDate()}</span>
       <span className="day__hours">{minutes ? formatHours(minutes, lang) : ""}</span>

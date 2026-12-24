@@ -1,4 +1,7 @@
-import { eachDayOfInterval, format, isValid, parseISO } from "date-fns";
+import { eachDayOfInterval } from "date-fns/eachDayOfInterval";
+import { format } from "date-fns/format";
+import { isValid } from "date-fns/isValid";
+import { parseISO } from "date-fns/parseISO";
 
 export const MIN_START_DAY = 1;
 export const MAX_START_DAY = 28;

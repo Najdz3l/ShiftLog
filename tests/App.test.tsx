@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "@/App";
@@ -76,4 +76,40 @@ test("moves to the new day when the app is opened again", () => {
 
   expect(title()).toHaveTextContent("10 Jan to 9 Feb 2027");
   expect(button("10 Jan, no entry")).toHaveAttribute("aria-current", "date");
+});
+
+test("updates the total after choosing a shortcut", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(button("24 Dec, no entry"));
+  await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "8h" }));
+
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(button("24 Dec, 8h")).toBeInTheDocument();
+  expect(screen.getByText("days logged: 1, average 8h")).toBeInTheDocument();
+});
+
+test("opens the same day again after the browser closes the sheet", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(button("24 Dec, no entry"));
+  act(() => screen.getByRole<HTMLDialogElement>("dialog").close());
+  await vi.waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+  await user.click(button("24 Dec, no entry"));
+  expect(screen.getByRole("dialog", { name: "Thursday 24 December" })).toBeInTheDocument();
+});
+
+test("returns to the current period after changing the start day", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(button("Previous period"));
+
+  await user.click(button("Settings"));
+  await user.selectOptions(screen.getByLabelText("Period starts on day"), "1");
+  await user.click(button("Done"));
+
+  expect(title()).toHaveTextContent("1 Dec to 31 Dec 2026");
 });

@@ -6,9 +6,10 @@ type Props = {
   period: Period;
   onPrevious: () => void;
   onNext: () => void;
+  onOpenSettings: () => void;
 };
 
-const Header = ({ period, onPrevious, onNext }: Props) => {
+const Header = ({ period, onPrevious, onNext, onOpenSettings }: Props) => {
   const { t, lang } = useTranslation();
   const range = t("range", {
     a: formatShortDate(period.start, lang),
@@ -27,7 +28,7 @@ const Header = ({ period, onPrevious, onNext }: Props) => {
       <button type="button" aria-label={t("next")} onClick={onNext}>
         ›
       </button>
-      <button type="button" aria-label={t("settings")}>
+      <button type="button" aria-label={t("settings")} onClick={onOpenSettings}>
         ⚙
       </button>
     </header>

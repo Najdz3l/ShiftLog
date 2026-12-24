@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { format } from "date-fns/format";
 import type { Lang } from "@/store/store";
 import { MINUTES_IN_HOUR } from "./hours";
 
