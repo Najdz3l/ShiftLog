@@ -192,6 +192,53 @@ describe("broken data in LocalStorage", () => {
   });
 });
 
+describe("two open tabs", () => {
+  const notifyOtherTabs = (key: string) => window.dispatchEvent(new StorageEvent("storage", { key }));
+
+  test("keeps the hours saved in both tabs", async () => {
+    const first = await loadStore();
+    const second = await loadStore();
+
+    first.getState().setEntry("2026-12-24", 480);
+    notifyOtherTabs(STORAGE_KEY);
+    expect(second.getState().entries).toEqual({ "2026-12-24": 480 });
+
+    second.getState().setEntry("2026-12-25", 240);
+    expect(readSaved().state.entries).toEqual({ "2026-12-24": 480, "2026-12-25": 240 });
+  });
+
+  test("picks up removed hours and changed settings", async () => {
+    const first = await loadStore();
+    first.getState().setEntry("2026-12-24", 480);
+    const second = await loadStore();
+
+    first.getState().removeEntry("2026-12-24");
+    first.getState().setLang("pl");
+    notifyOtherTabs(STORAGE_KEY);
+
+    expect(second.getState()).toMatchObject({ lang: "pl", entries: {} });
+  });
+
+  test("keeps its data when the other tab saves something broken", async () => {
+    const store = await loadStore();
+    store.getState().setEntry("2026-12-24", 480);
+
+    localStorage.setItem(STORAGE_KEY, "{not json");
+    notifyOtherTabs(STORAGE_KEY);
+
+    expect(store.getState().entries).toEqual({ "2026-12-24": 480 });
+  });
+
+  test("ignores changes to other keys", async () => {
+    const store = await loadStore();
+    save({ ...DEFAULTS, lang: "pl" });
+
+    notifyOtherTabs("something-else");
+
+    expect(store.getState().lang).toBe("en");
+  });
+});
+
 test("works without saving when LocalStorage is blocked", async () => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(globalThis, "localStorage", "get").mockImplementation(() => {

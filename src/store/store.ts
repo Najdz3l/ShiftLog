@@ -103,3 +103,7 @@ export const useStore = create<State & Actions>()(
     },
   ),
 );
+
+window.addEventListener("storage", ({ key }) => {
+  if (key === STORAGE_KEY) void useStore.persist.rehydrate();
+});
